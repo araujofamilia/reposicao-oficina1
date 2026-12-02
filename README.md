@@ -7,7 +7,7 @@ Página da atividade: https://araujofamilia.github.io/reposicao-oficina1/
 ## Como funciona
 
 - O aluno entra com o nome completo. O servidor (Google Apps Script) confere o nome e trava a sessão.
-- O cronômetro de 60 minutos corre no servidor a partir do clique em "Começar" e não para.
+- O cronômetro (o tempo de uma aula, 90 minutos) corre no servidor a partir do clique em "Começar" e não para.
 - Não há recomeço: voltar com o mesmo nome retoma o mesmo caso, com o tempo que restar.
 - As respostas são salvas a cada 30 segundos; quando o tempo zera, a entrega é automática.
 - Cada acesso grava horário, IP, aparelho e quantas vezes a página saiu da tela.
