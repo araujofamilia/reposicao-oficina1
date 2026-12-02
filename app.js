@@ -162,7 +162,7 @@
   estado.aparelho = aparelho();
   descobrirIp();
   $('r-min').textContent = C.minutos;
-  $('prazo').textContent = 'Prazo para começar: até ' + new Date(C.fecha).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }) + ' (horário de Brasília). Quem começar perto do prazo tem os 60 minutos completos.';
+  $('prazo').textContent = 'Prazo para começar: até ' + new Date(C.fecha).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }) + ' (horário de Brasília). Quem começar perto do prazo tem os ' + C.minutos + ' minutos completos.';
   try { var u = localStorage.getItem('of1-ultimo-nome'); if (u) $('nome').value = u; } catch (e) {}
   $('form-entrada').addEventListener('submit', iniciar);
   $('btn-entregar').addEventListener('click', function () {
