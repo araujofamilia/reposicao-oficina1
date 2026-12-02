@@ -18,7 +18,7 @@
  * autorizar, e publicar como app da Web (executar como: eu; acesso: qualquer pessoa).
  */
 
-var CASOS_FILE_ID = '11B1nkgo4FGvhjxhirq3U1vVB1U8HVYW9';
+var CASOS_FILE_ID = '1onfrTpQwULYnHY0amS7vd70QGK1L7zFP';
 var EMAIL_PROFESSOR = 'araujofamilia@gmail.com';
 var EMAIL_COPIA = 'artur.araujo@puc-campinas.edu.br';
 var FOLGA_ENTREGA_MS = 2 * 60 * 1000;   // tolerância de rede depois do fim do tempo
@@ -260,11 +260,10 @@ function criarTudo() {
   var a = ss.getSheetByName('Sessões') || ss.insertSheet('Sessões');
   if (a.getLastRow() === 0) a.appendRow(CABECALHO);
   var r = ss.getSheetByName('Respostas') || ss.insertSheet('Respostas');
-  if (r.getLastRow() === 0) {
-    r.appendRow(['registrado_em', 'nome', 'caso', 'status', 'inicio', 'entregue_em', 'ip_inicio', 'saidas_da_pagina',
-                 'p1 fontes', 'p2 contraditório', 'p3 documentos', 'p4 fonte que falta', 'p5 abertura', 'p6 estrutura',
-                 'p7 edição', 'p8 processo', 'p9 veredicto']);
-  }
+  var cabR = ['registrado_em', 'nome', 'caso', 'status', 'inicio', 'entregue_em', 'ip_inicio', 'saidas_da_pagina',
+              'p1 fontes e interesses', 'p2 contraditório', 'p3 dados e documentos', 'p4 fato, declaração, avaliação',
+              'p5 fonte que falta', 'p6 abertura e estrutura', 'p7 edição', 'p8 pauta', 'p9 processo e reapuração', 'p10 veredicto'];
+  r.getRange(1, 1, 1, cabR.length).setValues([cabR]);
   var padrao = ss.getSheetByName('Página1') || ss.getSheetByName('Sheet1');
   if (padrao && ss.getSheets().length > 2) ss.deleteSheet(padrao);
   Logger.log('Planilha: ' + ss.getUrl() + ' | casos: ' + banco.casos.length + ' | autorizados: ' + banco.autorizados.join(', '));
